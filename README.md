@@ -1,5 +1,7 @@
 # Clothify Store JavaFX POS System
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ![image](https://github.com/sharada-marasinha/clothify_store_pos-FX/assets/86095574/3bada364-d8f6-44e0-8c00-686078b2248d)
 
 
@@ -116,3 +118,8 @@ mvn test
 - OTP email features require `CLOTHIFY_MAIL_SENDER` and `CLOTHIFY_MAIL_PASSWORD` to be set.
 - The included disabled database integration test is intentionally excluded from the default unit-test flow.
 - Report templates are loaded from `src/main/resources/report` so they also work from packaged builds.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
