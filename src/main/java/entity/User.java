@@ -18,4 +18,12 @@ public class User {
     private String email;
     private String password;
     private String user_type;
+
+    public User(int id, String user_name, String email, String password, String user_type) {
+        this.id = id;
+        this.user_name = user_name;
+        this.email = email;
+        this.password = password;
+        this.user_type = user_type;
+    }
 }
