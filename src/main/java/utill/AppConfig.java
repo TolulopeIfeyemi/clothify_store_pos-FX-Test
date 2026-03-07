@@ -1,5 +1,8 @@
 package utill;
 
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
 public final class AppConfig {
     private static final String DEFAULT_DB_URL = "jdbc:mysql://localhost:3306/clothfystore?createDatabaseIfNotExist=true";
     private static final String DEFAULT_DB_USER = "root";
@@ -8,6 +11,7 @@ public final class AppConfig {
     private static final String DEFAULT_ADMIN_USERNAME = "admin";
     private static final String DEFAULT_ADMIN_EMAIL = "admin@clothify.local";
     private static final String DEFAULT_ADMIN_PASSWORD = "admin123";
+    private static final String DEFAULT_ITEM_IMAGE_DIRECTORY = Paths.get(System.getProperty("user.home"), ".clothify-store-pos", "item-images").toString();
 
     private AppConfig() {
     }
@@ -46,6 +50,10 @@ public final class AppConfig {
 
     public static String getDefaultAdminPassword() {
         return getValue("clothify.admin.password", "CLOTHIFY_ADMIN_PASSWORD", DEFAULT_ADMIN_PASSWORD);
+    }
+
+    public static Path getItemImageDirectory() {
+        return Paths.get(getValue("clothify.item.image.dir", "CLOTHIFY_ITEM_IMAGE_DIR", DEFAULT_ITEM_IMAGE_DIRECTORY));
     }
 
     public static boolean isMailConfigured() {

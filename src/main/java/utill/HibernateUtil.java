@@ -1,6 +1,10 @@
 package utill;
 
 import entity.Employee;
+import entity.Item;
+import entity.Order;
+import entity.OrderDetail;
+import entity.Supplier;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.Metadata;
@@ -38,6 +42,10 @@ public final class HibernateUtil {
         try {
             Metadata metadata = new MetadataSources(registry)
                     .addAnnotatedClass(Employee.class)
+                    .addAnnotatedClass(Item.class)
+                    .addAnnotatedClass(Order.class)
+                    .addAnnotatedClass(OrderDetail.class)
+                    .addAnnotatedClass(Supplier.class)
                     .getMetadataBuilder()
                     .applyImplicitNamingStrategy(ImplicitNamingStrategyJpaCompliantImpl.INSTANCE)
                     .build();

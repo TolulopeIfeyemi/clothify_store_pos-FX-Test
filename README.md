@@ -13,8 +13,9 @@ Clothify Store is a JavaFX-based point of sale system for managing users, invent
 - Startup admin seeding: the app now creates the `user` table if needed and inserts one default admin account on application startup.
 - Reusable view navigation: repeated `FXMLLoader` scene-switching code was centralized into shared utilities.
 - Better authentication compatibility: login now supports both BCrypt-hashed passwords and older plain-text records during transition.
-- Configurable environment values: database, mail, and startup admin settings can now be overridden with system properties or environment variables.
+- Configurable environment values: database, mail, startup admin settings, and item-image storage can now be overridden with system properties or environment variables.
 - Less destructive Hibernate default: schema mode now defaults to `update` instead of `create`.
+- Better inventory experience: add items now supports up to 5 stored images per item, a card-grid browser, and an item image carousel/detail viewer.
 - Better Maven support: the project now has a JavaFX run configuration and a working JUnit 5 engine.
 
 ## Technologies Used
@@ -47,6 +48,7 @@ The app still has local-friendly defaults, but you can override them without edi
 - `clothify.admin.username`
 - `clothify.admin.email`
 - `clothify.admin.password`
+- `clothify.item.image.dir`
 
 ### Supported environment variables
 
@@ -59,6 +61,7 @@ The app still has local-friendly defaults, but you can override them without edi
 - `CLOTHIFY_ADMIN_USERNAME`
 - `CLOTHIFY_ADMIN_EMAIL`
 - `CLOTHIFY_ADMIN_PASSWORD`
+- `CLOTHIFY_ITEM_IMAGE_DIR`
 
 ## Default startup admin
 
@@ -70,6 +73,21 @@ On startup, the app ensures one admin user exists. If no matching admin record i
 - User type: `Admin`
 
 Override those defaults with the admin config keys above if you want different startup credentials.
+
+## Item images and browsing
+
+The inventory page now supports richer item management:
+
+- Each item can store up to **5 images**.
+- Selected images are copied into an app-managed local folder.
+- Saved items appear in a **card grid** with the first image as the lead preview.
+- Clicking a card opens the selected item's **full details** and an **image carousel** with thumbnail navigation.
+
+By default, item images are stored under:
+
+- `%USERPROFILE%\.clothify-store-pos\item-images`
+
+You can override that location with `clothify.item.image.dir` or `CLOTHIFY_ITEM_IMAGE_DIR`.
 
 ## Running locally
 

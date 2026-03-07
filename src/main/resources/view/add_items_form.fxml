@@ -6,17 +6,17 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane fx:id="LodeFormContent" prefHeight="800.0" prefWidth="1120.0" styleClass="child-page-root" stylesheets="@../css/child_page.css,@../css/Table.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AddItemsFormController">
+<AnchorPane fx:id="lodeFormContent" prefHeight="920.0" prefWidth="1280.0" styleClass="child-page-root" stylesheets="@../css/child_page.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AddItemsFormController">
     <children>
         <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" styleClass="child-page-scroll" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <content>
@@ -31,8 +31,8 @@
                                 </ImageView>
                                 <VBox spacing="4.0">
                                     <children>
-                                        <Label styleClass="child-page-title" text="Add Items" />
-                                        <Label styleClass="child-page-subtitle" text="Capture inventory details in a wider layout that leaves more room for item tables and stock actions." />
+                                        <Label styleClass="child-page-title" text="Item Studio" />
+                                        <Label styleClass="child-page-subtitle" text="Add richly detailed items, attach up to five images, and browse the inventory as cards with an image carousel." />
                                     </children>
                                 </VBox>
                                 <Region HBox.hgrow="ALWAYS" />
@@ -40,77 +40,140 @@
                             </children>
                         </HBox>
 
-                        <VBox styleClass="child-page-card">
+                        <HBox spacing="18.0" alignment="TOP_LEFT">
                             <children>
-                                <Label styleClass="section-title" text="Item details" />
-                                <Label styleClass="section-subtitle" text="Create or update stock records, supplier links, and pricing information." />
-                                <GridPane hgap="16.0" vgap="14.0">
-                                    <columnConstraints>
-                                        <javafx.scene.layout.ColumnConstraints minWidth="120.0" prefWidth="120.0" />
-                                        <javafx.scene.layout.ColumnConstraints hgrow="ALWAYS" minWidth="220.0" prefWidth="260.0" />
-                                        <javafx.scene.layout.ColumnConstraints minWidth="120.0" prefWidth="120.0" />
-                                        <javafx.scene.layout.ColumnConstraints hgrow="ALWAYS" minWidth="220.0" prefWidth="260.0" />
-                                    </columnConstraints>
+                                <VBox spacing="18.0" HBox.hgrow="ALWAYS">
                                     <children>
-                                        <Label styleClass="field-label" text="Item code" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                                        <JFXTextField editable="false" prefHeight="36.0" promptText="Auto generated" styleClass="field-input" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                                        <Label styleClass="field-label" text="Supplier" GridPane.columnIndex="2" GridPane.rowIndex="0" />
-                                        <HBox spacing="10.0" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                                        <VBox styleClass="child-page-card">
                                             <children>
-                                                <JFXComboBox prefHeight="36.0" prefWidth="120.0" promptText="ID" styleClass="field-input" />
-                                                <JFXTextField editable="false" prefHeight="36.0" prefWidth="160.0" promptText="Supplier name" styleClass="field-input" />
+                                                <Label styleClass="section-title" text="Item details" />
+                                                <Label styleClass="section-subtitle" text="Create or update an item, link it to a supplier, and attach up to five product images." />
+                                                <GridPane hgap="16.0" vgap="14.0">
+                                                    <columnConstraints>
+                                                        <javafx.scene.layout.ColumnConstraints minWidth="120.0" prefWidth="120.0" />
+                                                        <javafx.scene.layout.ColumnConstraints hgrow="ALWAYS" minWidth="220.0" prefWidth="280.0" />
+                                                        <javafx.scene.layout.ColumnConstraints minWidth="120.0" prefWidth="120.0" />
+                                                        <javafx.scene.layout.ColumnConstraints hgrow="ALWAYS" minWidth="220.0" prefWidth="280.0" />
+                                                    </columnConstraints>
+                                                    <children>
+                                                        <Label styleClass="field-label" text="Item code" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                                        <JFXTextField fx:id="txtItemCode" editable="false" prefHeight="36.0" promptText="Auto generated" styleClass="field-input" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                                        <Label styleClass="field-label" text="Supplier ID" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                                        <JFXComboBox fx:id="cmbSupplierId" prefHeight="36.0" promptText="Select supplier" styleClass="field-input" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                                                        <Label styleClass="field-label" text="Description" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                                        <JFXTextField fx:id="txtDescription" prefHeight="36.0" promptText="Enter item description" styleClass="field-input" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                                        <Label styleClass="field-label" text="Supplier name" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                                                        <JFXTextField fx:id="txtSupplierName" editable="false" prefHeight="36.0" promptText="Selected supplier name" styleClass="field-input" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                                                        <Label styleClass="field-label" text="Quantity" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                                        <JFXTextField fx:id="txtQuantity" prefHeight="36.0" promptText="Enter quantity" styleClass="field-input" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                                        <Label styleClass="field-label" text="Selling price" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                                                        <JFXTextField fx:id="txtSellingPrice" prefHeight="36.0" promptText="Enter selling price" styleClass="field-input" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+
+                                                        <Label styleClass="field-label" text="Buying price" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                                        <JFXTextField fx:id="txtBuyingPrice" prefHeight="36.0" promptText="Enter buying price" styleClass="field-input" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                                        <Label styleClass="field-label" text="Type" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                                                        <JFXTextField fx:id="txtType" prefHeight="36.0" promptText="Enter type" styleClass="field-input" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+
+                                                        <Label styleClass="field-label" text="Size" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                                        <JFXTextField fx:id="txtSize" prefHeight="36.0" promptText="Enter size" styleClass="field-input" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                                    </children>
+                                                </GridPane>
+
+                                                <VBox spacing="10.0">
+                                                    <children>
+                                                        <Label styleClass="section-title" text="Item images" />
+                                                        <Label fx:id="lblImageHint" styleClass="section-subtitle" text="You can store up to 5 images for each item." wrapText="true" />
+                                                        <HBox spacing="10.0">
+                                                            <children>
+                                                                <ImageView fx:id="imgPreview1" fitHeight="92.0" fitWidth="92.0" preserveRatio="true" styleClass="image-slot" />
+                                                                <ImageView fx:id="imgPreview2" fitHeight="92.0" fitWidth="92.0" preserveRatio="true" styleClass="image-slot" />
+                                                                <ImageView fx:id="imgPreview3" fitHeight="92.0" fitWidth="92.0" preserveRatio="true" styleClass="image-slot" />
+                                                                <ImageView fx:id="imgPreview4" fitHeight="92.0" fitWidth="92.0" preserveRatio="true" styleClass="image-slot" />
+                                                                <ImageView fx:id="imgPreview5" fitHeight="92.0" fitWidth="92.0" preserveRatio="true" styleClass="image-slot" />
+                                                                <Region HBox.hgrow="ALWAYS" />
+                                                                <JFXButton onAction="#chooseImagesOnAction" prefHeight="36.0" prefWidth="120.0" styleClass="primary-button" text="Choose Images" />
+                                                            </children>
+                                                        </HBox>
+                                                    </children>
+                                                </VBox>
+
+                                                <HBox styleClass="action-row">
+                                                    <children>
+                                                        <Region HBox.hgrow="ALWAYS" />
+                                                        <JFXButton onAction="#btnClearOnAction" prefHeight="36.0" prefWidth="92.0" styleClass="neutral-button" text="Clear" />
+                                                        <JFXButton fx:id="btnDelete" disable="true" onAction="#btnDeleteOnAction" prefHeight="36.0" prefWidth="92.0" styleClass="danger-button" text="Delete" />
+                                                        <JFXButton fx:id="btnUpdate" disable="true" onAction="#btnUpdateOnAction" prefHeight="36.0" prefWidth="92.0" styleClass="warning-button" text="Update" />
+                                                        <JFXButton onAction="#btnSaveOnAction" prefHeight="36.0" prefWidth="92.0" styleClass="success-button" text="Save" />
+                                                    </children>
+                                                </HBox>
                                             </children>
-                                        </HBox>
-
-                                        <Label styleClass="field-label" text="Description" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                        <JFXTextField prefHeight="36.0" promptText="Enter description" styleClass="field-input" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                        <Label styleClass="field-label" text="Selling price" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                                        <JFXTextField prefHeight="36.0" promptText="Enter selling price" styleClass="field-input" GridPane.columnIndex="3" GridPane.rowIndex="1" />
-
-                                        <Label styleClass="field-label" text="Quantity" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                                        <JFXTextField prefHeight="36.0" promptText="Enter quantity" styleClass="field-input" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                                        <Label styleClass="field-label" text="Type" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-                                        <JFXTextField prefHeight="36.0" promptText="Enter type" styleClass="field-input" GridPane.columnIndex="3" GridPane.rowIndex="2" />
-
-                                        <Label styleClass="field-label" text="Buying price" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                                        <JFXTextField prefHeight="36.0" promptText="Enter buying price" styleClass="field-input" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                                        <Label styleClass="field-label" text="Size" GridPane.columnIndex="2" GridPane.rowIndex="3" />
-                                        <JFXTextField prefHeight="36.0" promptText="Enter size" styleClass="field-input" GridPane.columnIndex="3" GridPane.rowIndex="3" />
-
-                                        <Label styleClass="field-label" text="Profit" GridPane.columnIndex="2" GridPane.rowIndex="4" />
-                                        <JFXTextField prefHeight="36.0" promptText="Calculated or entered profit" styleClass="field-input" GridPane.columnIndex="3" GridPane.rowIndex="4" />
+                                        </VBox>
                                     </children>
-                                </GridPane>
-                                <HBox styleClass="action-row">
+                                </VBox>
+
+                                <VBox prefWidth="360.0" spacing="18.0">
                                     <children>
-                                        <Region HBox.hgrow="ALWAYS" />
-                                        <JFXButton prefHeight="36.0" prefWidth="100.0" styleClass="success-button" text="Add Stock" />
-                                        <JFXButton prefHeight="36.0" prefWidth="92.0" styleClass="neutral-button" text="Clear" />
-                                        <JFXButton prefHeight="36.0" prefWidth="92.0" styleClass="primary-button" text="Print" />
-                                        <JFXButton prefHeight="36.0" prefWidth="92.0" styleClass="success-button" text="Save" />
+                                        <VBox styleClass="child-page-card">
+                                            <children>
+                                                <Label styleClass="section-title" text="Selected item viewer" />
+                                                <Label styleClass="section-subtitle" text="Click any item card to browse its images like a carousel and review full details." wrapText="true" />
+                                                <StackPane styleClass="carousel-frame">
+                                                    <children>
+                                                        <ImageView fx:id="imgDetailPrimary" fitHeight="240.0" fitWidth="300.0" preserveRatio="true" />
+                                                    </children>
+                                                </StackPane>
+                                                <HBox alignment="CENTER" spacing="12.0">
+                                                    <children>
+                                                        <JFXButton onAction="#prevCarouselOnAction" prefHeight="34.0" prefWidth="50.0" styleClass="neutral-button" text="◀" />
+                                                        <Label fx:id="lblCarouselCounter" styleClass="detail-value" text="0 / 0" />
+                                                        <JFXButton onAction="#nextCarouselOnAction" prefHeight="34.0" prefWidth="50.0" styleClass="neutral-button" text="▶" />
+                                                    </children>
+                                                </HBox>
+                                                <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="NEVER" styleClass="child-page-scroll">
+                                                    <content>
+                                                        <HBox fx:id="thumbnailContainer" spacing="8.0" />
+                                                    </content>
+                                                </ScrollPane>
+                                                <VBox spacing="6.0">
+                                                    <children>
+                                                        <Label fx:id="lblDetailTitle" styleClass="section-title" text="Select an item card" wrapText="true" />
+                                                        <Label fx:id="lblDetailCode" styleClass="detail-value" text="Code and supplier details will appear here." wrapText="true" />
+                                                        <Label fx:id="lblDetailSupplier" styleClass="detail-value" text="Supplier name: -" wrapText="true" />
+                                                        <Label fx:id="lblDetailPrice" styleClass="detail-value" text="Selling - | Buying -" wrapText="true" />
+                                                        <Label fx:id="lblDetailQuantity" styleClass="detail-value" text="Quantity on hand: -" wrapText="true" />
+                                                        <Label fx:id="lblDetailTypeSize" styleClass="detail-value" text="Type: - | Size: -" wrapText="true" />
+                                                        <Label fx:id="lblDetailImageCount" styleClass="detail-value" text="0 stored image(s)" wrapText="true" />
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </VBox>
                                     </children>
-                                </HBox>
+                                </VBox>
                             </children>
-                        </VBox>
+                        </HBox>
 
                         <VBox styleClass="child-page-card" VBox.vgrow="ALWAYS">
                             <children>
-                                <Label styleClass="section-title" text="Inventory list" />
-                                <Label styleClass="section-subtitle" text="Review the current item set and stock information." />
-                                <TableView prefHeight="320.0" prefWidth="1040.0" styleClass="responsive-table" VBox.vgrow="ALWAYS">
-                                    <columns>
-                                        <TableColumn prefWidth="70.0" text="Code" />
-                                        <TableColumn prefWidth="200.0" text="Description" />
-                                        <TableColumn prefWidth="80.0" text="Qty" />
-                                        <TableColumn prefWidth="110.0" text="Selling Price" />
-                                        <TableColumn prefWidth="110.0" text="Buying Price" />
-                                        <TableColumn prefWidth="90.0" text="Size" />
-                                        <TableColumn prefWidth="90.0" text="Type" />
-                                        <TableColumn prefWidth="90.0" text="Profit" />
-                                        <TableColumn prefWidth="120.0" text="Supplier ID" />
-                                        <TableColumn prefWidth="120.0" text="Option" />
-                                    </columns>
-                                </TableView>
+                                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                    <children>
+                                        <VBox spacing="4.0">
+                                            <children>
+                                                <Label styleClass="section-title" text="Inventory card grid" />
+                                                <Label styleClass="section-subtitle" text="Browse all saved items with a lead image preview, then click a card to inspect full details and the image carousel." wrapText="true" />
+                                            </children>
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <Label fx:id="lblItemCount" styleClass="detail-value" text="0 item(s)" />
+                                        <JFXTextField fx:id="txtSearch" prefHeight="36.0" prefWidth="240.0" promptText="Search items" styleClass="field-input" />
+                                    </children>
+                                </HBox>
+                                <ScrollPane fitToHeight="true" fitToWidth="true" prefHeight="340.0" styleClass="child-page-scroll">
+                                    <content>
+                                        <TilePane fx:id="itemCardGrid" prefColumns="4" prefTileHeight="260.0" prefTileWidth="220.0" prefWidth="1120.0" styleClass="item-card-grid" />
+                                    </content>
+                                </ScrollPane>
                             </children>
                         </VBox>
                     </children>

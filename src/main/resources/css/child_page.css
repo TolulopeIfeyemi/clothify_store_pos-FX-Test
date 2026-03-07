@@ -116,3 +116,77 @@
     -fx-background-radius: 16;
 }
 
+.image-slot {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 12;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 12;
+    -fx-padding: 6;
+}
+
+.item-card-grid {
+    -fx-hgap: 16;
+    -fx-vgap: 16;
+}
+
+.item-card {
+    -fx-background-color: white;
+    -fx-background-radius: 18;
+    -fx-border-color: #dbeafe;
+    -fx-border-radius: 18;
+    -fx-cursor: hand;
+}
+
+.item-card-media {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 14;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 14;
+    -fx-padding: 0;
+}
+
+.item-card:hover {
+    -fx-border-color: #2563eb;
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.18), 16, 0.2, 0, 4);
+}
+
+.item-card-image {
+    -fx-background-radius: 12;
+}
+
+.item-card-title {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.item-card-meta {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 12px;
+}
+
+.carousel-frame {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 18;
+    -fx-border-color: #dbeafe;
+    -fx-border-radius: 18;
+    -fx-padding: 14;
+}
+
+.thumbnail-image {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 12;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 12;
+    -fx-padding: 4;
+    -fx-cursor: hand;
+}
+
+.thumbnail-image:hover {
+    -fx-border-color: #2563eb;
+}
+
+.detail-value {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 13px;
+}

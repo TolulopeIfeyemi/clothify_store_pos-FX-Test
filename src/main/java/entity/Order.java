@@ -12,7 +12,8 @@ import lombok.*;
 @Table(name = "order")
 public class Order {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
     private String orderId;
     private String date;
     private double totalDiscount;

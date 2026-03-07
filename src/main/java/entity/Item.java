@@ -14,7 +14,8 @@ import lombok.Setter;
 @Table(name = "item")
 public class Item {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
     private String itemCode;
     private String description;
     private int quantity;
@@ -23,4 +24,9 @@ public class Item {
     private String type;
     private String size;
     private String supplierId;
+    private String imagePath1;
+    private String imagePath2;
+    private String imagePath3;
+    private String imagePath4;
+    private String imagePath5;
 }

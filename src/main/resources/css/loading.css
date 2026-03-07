@@ -1,0 +1,27 @@
+.app-loading-overlay {
+    -fx-background-color: rgba(15, 23, 42, 0.24);
+}
+
+.app-loading-card {
+    -fx-background-color: rgba(15, 23, 42, 0.94);
+    -fx-background-radius: 22;
+    -fx-padding: 28 34 28 34;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.35), 22, 0.25, 0, 10);
+}
+
+.app-loading-title {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.app-loading-subtitle {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 12px;
+}
+
+.app-loading-indicator {
+    -fx-progress-color: #38bdf8;
+}
+
