@@ -1,6 +1,6 @@
-package remository.custom.impl;
+package repository.custom.impl;
 
-import remository.custom.OrderDao;
+import repository.custom.OrderDao;
 import dto.OrderDto;
 import dto.tm.OrderTM;
 

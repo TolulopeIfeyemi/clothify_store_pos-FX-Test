@@ -1,167 +1,324 @@
 package controller;
 
-import com.jfoenix.controls.*;
-import utill.CrudUtil;
-import javafx.beans.property.SimpleStringProperty;
-import javafx.beans.property.StringProperty;
+import com.jfoenix.controls.JFXButton;
+import com.jfoenix.controls.JFXCheckBox;
+import com.jfoenix.controls.JFXComboBox;
+import com.jfoenix.controls.JFXPasswordField;
+import com.jfoenix.controls.JFXTextField;
 import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
-import javafx.stage.Stage;
-import org.mindrot.jbcrypt.BCrypt;
+import javafx.scene.control.Label;
+import javafx.scene.layout.AnchorPane;
+import utill.AppConfig;
+import utill.AppNavigator;
+import utill.CrudUtil;
+import utill.PasswordUtil;
 
-import javax.mail.*;
+import javax.mail.Message;
+import javax.mail.MessagingException;
+import javax.mail.PasswordAuthentication;
+import javax.mail.Session;
+import javax.mail.Transport;
 import javax.mail.internet.InternetAddress;
 import javax.mail.internet.MimeMessage;
 import java.net.URL;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Arrays;
 import java.util.Properties;
 import java.util.Random;
 import java.util.ResourceBundle;
-import java.util.concurrent.atomic.AtomicReference;
 
 public class UserRegistrationFormController implements Initializable {
-    public JFXTextField txtAdminUserName;
-    public JFXTextField txtOtp;
-    public JFXTextField txtUserName;
-    public JFXComboBox redUserType;
-    public JFXTextField txtEmail;
-    public JFXPasswordField txtAdminPassword;
-    public JFXPasswordField txtUserPassword;
-    public JFXPasswordField txtConformUserPassword;
-    public JFXButton verifyBtn;
-    public JFXButton btnSend;
-    public JFXCheckBox checkBoxUserPassword;
-    public JFXCheckBox checkBoxAdminPassword;
-    public JFXComboBox cmbUserType;
-    public JFXButton btnCreate;
-    StringProperty variable = new SimpleStringProperty("");
-    StringProperty variable2 = new SimpleStringProperty("");
+    private static final String APP_TITLE = "Clothify Store POS";
+    private static final Random RANDOM = new Random();
+    private static final String EMAIL_REGEX = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$";
+
+    @FXML
+    private AnchorPane root;
+    @FXML
+    private JFXTextField txtAdminUserName;
+    @FXML
+    private JFXPasswordField txtAdminPassword;
+    @FXML
+    private JFXTextField txtAdminPasswordVisible;
+    @FXML
+    private JFXTextField txtUserName;
+    @FXML
+    private JFXTextField txtEmail;
+    @FXML
+    private JFXTextField txtOtp;
+    @FXML
+    private JFXButton btnSend;
+    @FXML
+    private JFXButton verifyBtn;
+    @FXML
+    private JFXComboBox<String> cmbUserType;
+    @FXML
+    private JFXPasswordField txtUserPassword;
+    @FXML
+    private JFXTextField txtUserPasswordVisible;
+    @FXML
+    private JFXPasswordField txtConformUserPassword;
+    @FXML
+    private JFXTextField txtConformUserPasswordVisible;
+    @FXML
+    private JFXCheckBox checkBoxAdminPassword;
+    @FXML
+    private JFXCheckBox checkBoxUserPassword;
+    @FXML
+    private JFXButton btnCreate;
+    @FXML
+    private Label lblStatus;
+    @FXML
+    private Label lblOtpHint;
+    @FXML
+    private Label lblPasswordHint;
+
+    private boolean adminVerified;
+    private boolean otpVerified;
+    private String generatedOtp;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-
-        txtUserPassword.textProperty().bindBidirectional(variable);
-        txtConformUserPassword.textProperty().bindBidirectional(variable2);
-        AtomicReference<String> val1= new AtomicReference<>("");
-        AtomicReference<String> val2= new AtomicReference<>("");
-        variable.addListener((observable, oldValue, newValue) -> {
-            val1.set(newValue);
-            conformPassword(val1,val2);
-        });
-        variable2.addListener((observable, oldValue, newValue) -> {
-            val2.set(newValue);
-            conformPassword(val1,val2);
-        });
-
-
         cmbUserType.getItems().addAll("Admin", "User");
-
-    }
-    public void conformPassword(AtomicReference<String> newValueTxt1, AtomicReference<String> newValueTxt2) {
-        if(txtUserPassword.getText().equals("") && txtConformUserPassword.getText().equals("")){
-            btnCreate.setDisable(true);
-        }else if (newValueTxt1.get().equals(newValueTxt2.get())) {
-            btnCreate.setDisable(false);
-        }else{
-            btnCreate.setDisable(true);
-        }
+        bindPasswordVisibility(txtAdminPassword, txtAdminPasswordVisible, checkBoxAdminPassword);
+        bindPasswordVisibility(txtUserPassword, txtUserPasswordVisible, checkBoxUserPassword);
+        bindPasswordVisibility(txtConformUserPassword, txtConformUserPasswordVisible, checkBoxUserPassword);
+        registerValidationListeners();
+        resetWorkflow();
     }
 
+    private void registerValidationListeners() {
+        txtUserPassword.textProperty().addListener((observable, oldValue, newValue) -> updateCreateButtonState());
+        txtConformUserPassword.textProperty().addListener((observable, oldValue, newValue) -> updateCreateButtonState());
+        txtUserName.textProperty().addListener((observable, oldValue, newValue) -> updateCreateButtonState());
+        txtEmail.textProperty().addListener((observable, oldValue, newValue) -> updateCreateButtonState());
+        txtOtp.textProperty().addListener((observable, oldValue, newValue) -> updateCreateButtonState());
+        cmbUserType.valueProperty().addListener((observable, oldValue, newValue) -> updateCreateButtonState());
+    }
 
+    private void bindPasswordVisibility(JFXPasswordField passwordField, JFXTextField visibleField, JFXCheckBox toggle) {
+        visibleField.textProperty().bindBidirectional(passwordField.textProperty());
+        visibleField.disableProperty().bind(passwordField.disableProperty());
+        visibleField.managedProperty().bind(visibleField.visibleProperty());
+        passwordField.managedProperty().bind(passwordField.visibleProperty());
+        visibleField.visibleProperty().bind(toggle.selectedProperty());
+        passwordField.visibleProperty().bind(toggle.selectedProperty().not());
+    }
 
+    @FXML
     public void backBtnOnAction(ActionEvent actionEvent) {
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/view/login_form.fxml"));
-            Parent root1 = (Parent) fxmlLoader.load();
-            Stage stage = new Stage();
-            stage.setScene(new Scene(root1));
-            // Get the current window
-            Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-            // Close the previous window
-            currentStage.close();
-            stage.show();
-
+            AppNavigator.switchScene(actionEvent, "/view/login_form.fxml", false, APP_TITLE);
         } catch (Exception e) {
-            e.printStackTrace();
+            showError(e.getMessage());
         }
     }
 
-    public void btnAdminCheckOnAction(ActionEvent actionEvent) {
-        try {
-            ResultSet resultSet = CrudUtil.execute("SELECT user_name, password FROM user WHERE user_type = 'Admin' AND user_name = ? AND password = ?",
-                    txtAdminUserName.getText(),
-                    txtAdminPassword.getText()
-            );
-            if (resultSet.next()) {
-                new Alert(Alert.AlertType.INFORMATION, "Admin user found.").show();
-                txtUserName.setDisable(false);
-                txtEmail.setDisable(false);
-                txtOtp.setDisable(false);
-                btnSend.setDisable(false);
+    @FXML
+    public void btnAdminCheckOnAction() {
+        if (isBlank(txtAdminUserName.getText()) || isBlank(txtAdminPassword.getText())) {
+            showError("Enter the admin username and password first.");
+            return;
+        }
+
+        try (ResultSet resultSet = CrudUtil.execute(
+                "SELECT user_name, password FROM user WHERE lower(user_type) = 'admin' AND user_name = ?",
+                txtAdminUserName.getText().trim()
+        )) {
+            if (resultSet.next() && PasswordUtil.matches(txtAdminPassword.getText(), resultSet.getString("password"))) {
+                adminVerified = true;
+                otpVerified = false;
+                generatedOtp = null;
+                enableRegistrationIdentityFields(true);
+                updateStatus("Admin verified. You can now enter the new user details.", "#2ecc71");
+                lblOtpHint.setText("Send an OTP to confirm the new user's email.");
+                updateCreateButtonState();
             } else {
-                new Alert(Alert.AlertType.ERROR, "Admin user not found !").show();
+                resetWorkflowAfterAdminFailure();
+                showError("Admin username or password is incorrect.");
             }
         } catch (SQLException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
+            showError(e.getMessage());
         }
     }
 
-    public void btnCreateOnAction(ActionEvent actionEvent) {
-        if (txtUserPassword.getText().equals(txtConformUserPassword.getText())) {
-            String hashPw = BCrypt.hashpw(txtUserPassword.getText(), BCrypt.gensalt(12));
-            try {
-                boolean isSaved = CrudUtil.execute(
-                        "INSERT INTO User (user_name, email, password, user_type) VALUES (?, ?, ?, ?)",
-                        txtUserName.getText(),
-                        txtEmail.getText(),
-                        hashPw,
-                        cmbUserType.getSelectionModel().getSelectedItem().toString()
-                );
-                if (isSaved) {
-                    new Alert(Alert.AlertType.INFORMATION, "User Registration Successfully !").show();
-                } else {
-                    new Alert(Alert.AlertType.ERROR, "Something went wrong !").show();
+    @FXML
+    public void btnOtpOnAction() {
+        if (!adminVerified) {
+            showError("Verify the admin account before sending an OTP.");
+            return;
+        }
+        if (!validateIdentitySection()) {
+            return;
+        }
 
-                }
-            } catch (SQLException | ClassNotFoundException e) {
-                new Alert(Alert.AlertType.ERROR, e.getMessage()).show();
+        try {
+            if (isUserNameTaken(txtUserName.getText())) {
+                showError("That username is already in use.");
+                return;
+            }
+            if (isEmailTaken(txtEmail.getText())) {
+                showError("That email address is already registered.");
+                return;
+            }
+        } catch (SQLException | ClassNotFoundException e) {
+            showError(e.getMessage());
+            return;
+        }
+
+        generatedOtp = createOtp(6);
+        otpVerified = false;
+        txtOtp.clear();
+        txtOtp.setDisable(false);
+        verifyBtn.setDisable(false);
+
+        if (AppConfig.isMailConfigured()) {
+            try {
+                sendEmail(generatedOtp, txtEmail.getText().trim());
+                updateStatus("OTP sent to " + txtEmail.getText().trim(), "#3498db");
+                lblOtpHint.setText("Enter the 6-digit OTP from the email to continue.");
+            } catch (MessagingException e) {
+                showError(e.getMessage());
+                return;
             }
         } else {
-            new Alert(Alert.AlertType.ERROR, "Please Conformed your password !").show();
+            new Alert(Alert.AlertType.INFORMATION,
+                    "Mail is not configured on this machine. Development OTP: " + generatedOtp).show();
+            updateStatus("Mail isn't configured, so a development OTP was shown locally.", "#f1c40f");
+            lblOtpHint.setText("Use the displayed development OTP to continue.");
         }
 
+        updateCreateButtonState();
     }
 
-
-    public void btnOtpOnAction(ActionEvent actionEvent) {
-        sendEmail();
-    }
-
-    public char[] getOtp(int len) {
-        String numbers = "0123456789";
-        Random rNd = new Random();
-        char[] otp = new char[len];
-        for (int i = 0; i < len; i++) {
-            otp[i] = numbers.charAt(rNd.nextInt(numbers.length()));
-
+    @FXML
+    public void verifyBtnOnAction() {
+        if (generatedOtp == null) {
+            showError("Send the OTP first.");
+            return;
         }
-        return otp;
+        if (!generatedOtp.equals(txtOtp.getText().trim())) {
+            otpVerified = false;
+            updateStatus("OTP verification failed. Please try again.", "#ff7675");
+            updateCreateButtonState();
+            showError("Invalid OTP.");
+            return;
+        }
+
+        otpVerified = true;
+        cmbUserType.setDisable(false);
+        txtUserPassword.setDisable(false);
+        txtConformUserPassword.setDisable(false);
+        updateStatus("OTP verified. Choose a user type and set the password.", "#2ecc71");
+        lblPasswordHint.setText("Use at least 6 characters. Both password fields must match.");
+        updateCreateButtonState();
     }
 
-    char[] otp;
+    @FXML
+    public void btnCreateOnAction() {
+        if (!adminVerified || !otpVerified) {
+            showError("Complete the admin and OTP verification steps first.");
+            return;
+        }
+        if (!validateIdentitySection() || !validatePasswordSection()) {
+            return;
+        }
 
-    public void sendEmail() {
-        String sender = "sharadamarasinha@gmail.com";
-        String recipient = txtEmail.getText();
-        otp = getOtp(4);
-        String pw = "nixo ubxy urmo pmkh";
+        try {
+            if (isUserNameTaken(txtUserName.getText())) {
+                showError("That username is already in use.");
+                return;
+            }
+            if (isEmailTaken(txtEmail.getText())) {
+                showError("That email address is already registered.");
+                return;
+            }
+
+            boolean isSaved = CrudUtil.execute(
+                    "INSERT INTO user (user_name, email, password, user_type) VALUES (?, ?, ?, ?)",
+                    txtUserName.getText().trim(),
+                    txtEmail.getText().trim(),
+                    PasswordUtil.hash(txtUserPassword.getText()),
+                    cmbUserType.getSelectionModel().getSelectedItem()
+            );
+
+            if (isSaved) {
+                new Alert(Alert.AlertType.INFORMATION, "User registered successfully.").show();
+                resetWorkflow();
+            } else {
+                showError("Unable to save the user account.");
+            }
+        } catch (SQLException | ClassNotFoundException e) {
+            showError(e.getMessage());
+        }
+    }
+
+    @FXML
+    public void checkBoxUserPasswordOnAction() {
+        // Binding keeps the visible text fields in sync.
+    }
+
+    @FXML
+    public void checkBoxAdminPasswordOnAction() {
+        // Binding keeps the visible text field in sync.
+    }
+
+    private boolean validateIdentitySection() {
+        if (isBlank(txtUserName.getText())) {
+            showError("Enter a username for the new account.");
+            return false;
+        }
+        if (isBlank(txtEmail.getText())) {
+            showError("Enter an email address for the new account.");
+            return false;
+        }
+        if (!txtEmail.getText().trim().matches(EMAIL_REGEX)) {
+            showError("Enter a valid email address.");
+            return false;
+        }
+        return true;
+    }
+
+    private boolean validatePasswordSection() {
+        if (cmbUserType.getSelectionModel().getSelectedItem() == null) {
+            showError("Select a user type.");
+            return false;
+        }
+        if (txtUserPassword.getText().trim().length() < 6) {
+            showError("Password must be at least 6 characters long.");
+            return false;
+        }
+        if (!txtUserPassword.getText().equals(txtConformUserPassword.getText())) {
+            showError("Passwords do not match.");
+            return false;
+        }
+        return true;
+    }
+
+    private boolean isUserNameTaken(String userName) throws SQLException, ClassNotFoundException {
+        try (ResultSet resultSet = CrudUtil.execute(
+                "SELECT id FROM user WHERE lower(user_name) = lower(?)",
+                userName.trim()
+        )) {
+            return resultSet.next();
+        }
+    }
+
+    private boolean isEmailTaken(String email) throws SQLException, ClassNotFoundException {
+        try (ResultSet resultSet = CrudUtil.execute(
+                "SELECT id FROM user WHERE lower(email) = lower(?)",
+                email.trim()
+        )) {
+            return resultSet.next();
+        }
+    }
+
+    private void sendEmail(String otp, String recipient) throws MessagingException {
+        String sender = AppConfig.getMailSender();
+        String mailPassword = AppConfig.getMailPassword();
 
         Properties props = new Properties();
         props.put("mail.smtp.host", "smtp.gmail.com");
@@ -169,57 +326,120 @@ public class UserRegistrationFormController implements Initializable {
         props.put("mail.smtp.auth", "true");
         props.put("mail.smtp.starttls.enable", "true");
 
-        Session session = Session.getInstance(props,
-                new javax.mail.Authenticator() {
-                    protected PasswordAuthentication getPasswordAuthentication() {
-                        return new PasswordAuthentication(sender, pw);
-                    }
-                }
-        );
+        Session session = Session.getInstance(props, new javax.mail.Authenticator() {
+            @Override
+            protected PasswordAuthentication getPasswordAuthentication() {
+                return new PasswordAuthentication(sender, mailPassword);
+            }
+        });
 
-        try {
-            Message message = new MimeMessage(session);
-            message.setFrom(new InternetAddress(sender));
-            message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(recipient));
-            message.setSubject("Welcome to clothify store ! this is OTP mail");
-            message.setText(Arrays.toString(otp) + " is your authentication setup code. \n\n hotline : +94779911825");
-            Transport.send(message);
-            new Alert(Alert.AlertType.INFORMATION, "otp has been send please check your email !").show();
-            txtOtp.setPromptText("otp has send !");
-            verifyBtn.setVisible(true);
-        } catch (MessagingException e) {
-            new Alert(Alert.AlertType.ERROR, e.getMessage()).show();
-        }
+        Message message = new MimeMessage(session);
+        message.setFrom(new InternetAddress(sender));
+        message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(recipient));
+        message.setSubject("Clothify registration OTP");
+        message.setText("Your Clothify OTP is " + otp + ". It expires when you generate a new one.");
+        Transport.send(message);
     }
 
-    public void verifyBtnOnAction(ActionEvent actionEvent) {
-        String OTP = "";
-        for (char s : otp) {
-            OTP += s;
+    private String createOtp(int length) {
+        String numbers = "0123456789";
+        StringBuilder builder = new StringBuilder(length);
+        for (int i = 0; i < length; i++) {
+            builder.append(numbers.charAt(RANDOM.nextInt(numbers.length())));
         }
-        if (txtOtp.getText().equals(OTP)) {
-            new Alert(Alert.AlertType.INFORMATION, "OTP Matched :)").show();
-            cmbUserType.setDisable(false);
-            txtUserPassword.setDisable(false);
-            txtConformUserPassword.setDisable(false);
+        return builder.toString();
+    }
 
+    private void enableRegistrationIdentityFields(boolean enabled) {
+        txtUserName.setDisable(!enabled);
+        txtEmail.setDisable(!enabled);
+        btnSend.setDisable(!enabled);
+    }
+
+    private void updateCreateButtonState() {
+        boolean passwordsMatch = txtUserPassword.getText().equals(txtConformUserPassword.getText());
+        boolean canCreate = adminVerified
+                && otpVerified
+                && !isBlank(txtUserName.getText())
+                && !isBlank(txtEmail.getText())
+                && txtEmail.getText().trim().matches(EMAIL_REGEX)
+                && cmbUserType.getSelectionModel().getSelectedItem() != null
+                && txtUserPassword.getText().trim().length() >= 6
+                && passwordsMatch;
+        btnCreate.setDisable(!canCreate);
+
+        if (isBlank(txtUserPassword.getText()) && isBlank(txtConformUserPassword.getText())) {
+            lblPasswordHint.setText("Use at least 6 characters. Both password fields must match.");
+        } else if (!passwordsMatch) {
+            lblPasswordHint.setText("Passwords don't match yet.");
         } else {
-            new Alert(Alert.AlertType.ERROR, "invalid OTP :(").show();
+            lblPasswordHint.setText("Passwords match.");
         }
     }
 
-    public void checkBoxUserPasswordOnAction(ActionEvent actionEvent) {
-        System.out.println("checkBoxUserPasswordOnAction");
-        checkBoxUserPassword.setVisible(true);
+    private void resetWorkflow() {
+        adminVerified = false;
+        otpVerified = false;
+        generatedOtp = null;
+
+        txtAdminUserName.clear();
+        txtAdminPassword.clear();
+        checkBoxAdminPassword.setSelected(false);
+
+        txtUserName.clear();
+        txtEmail.clear();
+        txtOtp.clear();
+        txtUserPassword.clear();
+        txtConformUserPassword.clear();
+        checkBoxUserPassword.setSelected(false);
+        cmbUserType.getSelectionModel().clearSelection();
+
+        enableRegistrationIdentityFields(false);
+        txtOtp.setDisable(true);
+        verifyBtn.setDisable(true);
+        cmbUserType.setDisable(true);
+        txtUserPassword.setDisable(true);
+        txtConformUserPassword.setDisable(true);
+        btnCreate.setDisable(true);
+
+        lblOtpHint.setText("Verify an admin first, then send an OTP to the new user's email.");
+        lblPasswordHint.setText("Use at least 6 characters. Both password fields must match.");
+        updateStatus("Waiting for admin verification.", "#dfe6e9");
     }
 
-    public void checkBoxAdminPasswordOnAction(ActionEvent actionEvent) {
-        if (checkBoxAdminPassword.isSelected()) {
-            System.out.println("selected");
-            txtAdminPassword.setText(txtAdminPassword.getText());
+    private void resetWorkflowAfterAdminFailure() {
+        adminVerified = false;
+        otpVerified = false;
+        generatedOtp = null;
+        txtUserName.clear();
+        txtEmail.clear();
+        txtOtp.clear();
+        txtUserPassword.clear();
+        txtConformUserPassword.clear();
+        cmbUserType.getSelectionModel().clearSelection();
+        enableRegistrationIdentityFields(false);
+        txtOtp.setDisable(true);
+        verifyBtn.setDisable(true);
+        cmbUserType.setDisable(true);
+        txtUserPassword.setDisable(true);
+        txtConformUserPassword.setDisable(true);
+        btnCreate.setDisable(true);
+        lblOtpHint.setText("Verify an admin first, then send an OTP to the new user's email.");
+        lblPasswordHint.setText("Use at least 6 characters. Both password fields must match.");
+        updateStatus("Waiting for admin verification.", "#dfe6e9");
+    }
 
-        } else {
-            System.out.println("un selected");
-        }
+    private void updateStatus(String message, String color) {
+        lblStatus.setText(message);
+        lblStatus.setStyle("-fx-text-fill: " + color + "; -fx-font-size: 13px; -fx-font-weight: bold;");
+    }
+
+    private void showError(String message) {
+        updateStatus(message, "#ff7675");
+        new Alert(Alert.AlertType.ERROR, message).show();
+    }
+
+    private boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
     }
 }

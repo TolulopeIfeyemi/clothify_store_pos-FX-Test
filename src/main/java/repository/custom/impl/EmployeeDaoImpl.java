@@ -1,6 +1,6 @@
-package remository.custom.impl;
+package repository.custom.impl;
 
-import remository.custom.EmployeeDao;
+import repository.custom.EmployeeDao;
 import dto.tm.EmployeeTM;
 import dto.EmployeeDto;
 import entity.Employee;

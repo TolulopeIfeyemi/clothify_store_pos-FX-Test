@@ -1,7 +1,7 @@
-package remository;
+package repository;
 
-import remository.custom.impl.EmployeeDaoImpl;
-import remository.custom.impl.ItemDaoImpl;
+import repository.custom.impl.EmployeeDaoImpl;
+import repository.custom.impl.ItemDaoImpl;
 
 public class DaoFactory {
     private static DaoFactory daoFactory;

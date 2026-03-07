@@ -1,6 +1,6 @@
-package remository.custom;
+package repository.custom;
 
-import remository.CrudDao;
+import repository.CrudDao;
 import dto.ItemDto;
 import dto.tm.ItemTM;
 

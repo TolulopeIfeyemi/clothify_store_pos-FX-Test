@@ -1,4 +1,4 @@
-package remository;
+package repository;
 
 import java.sql.SQLException;
 

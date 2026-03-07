@@ -1,18 +1,17 @@
 package controller;
 
 import com.jfoenix.controls.JFXTextField;
-import remository.DaoFactory;
-import remository.custom.EmployeeDao;
+import repository.DaoFactory;
+import repository.custom.EmployeeDao;
 import dto.EmployeeDto;
 import dto.tm.EmployeeTM;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
+import utill.AppNavigator;
 
 import java.io.IOException;
 import java.net.URL;
@@ -27,7 +26,7 @@ public class EmployeeRegistrationFormController implements Initializable {
     public JFXTextField txtEmpName;
     public JFXTextField txtEmpNic;
     public JFXTextField txtEmpAddress;
-    public TableView <EmployeeTM> empTable;
+    public TableView<EmployeeTM> empTable;
     public TableColumn empColId;
     public TableColumn empColName;
     public TableColumn empColNic;
@@ -46,15 +45,15 @@ public class EmployeeRegistrationFormController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-            empColId.setCellValueFactory(new PropertyValueFactory<>("empId"));
-            empColName.setCellValueFactory(new PropertyValueFactory<>("name"));
-            empColNic.setCellValueFactory(new PropertyValueFactory<>("nic"));
-            empColAddress.setCellValueFactory(new PropertyValueFactory<>("address"));
-            empColDob.setCellValueFactory(new PropertyValueFactory<>("dob"));
-            empColContact.setCellValueFactory(new PropertyValueFactory<>("contact"));
-            empColBAccNo.setCellValueFactory(new PropertyValueFactory<>("bankAccountNo"));
-            empColBankBranch.setCellValueFactory(new PropertyValueFactory<>("bankBranch"));
-            cmbTitle.getItems().addAll("Mr","Ms","Mrs");
+        empColId.setCellValueFactory(new PropertyValueFactory<>("empId"));
+        empColName.setCellValueFactory(new PropertyValueFactory<>("name"));
+        empColNic.setCellValueFactory(new PropertyValueFactory<>("nic"));
+        empColAddress.setCellValueFactory(new PropertyValueFactory<>("address"));
+        empColDob.setCellValueFactory(new PropertyValueFactory<>("dob"));
+        empColContact.setCellValueFactory(new PropertyValueFactory<>("contact"));
+        empColBAccNo.setCellValueFactory(new PropertyValueFactory<>("bankAccountNo"));
+        empColBankBranch.setCellValueFactory(new PropertyValueFactory<>("bankBranch"));
+        cmbTitle.getItems().addAll("Mr", "Ms", "Mrs");
         loadTable();
         empTable.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (null != newValue) {
@@ -78,13 +77,7 @@ public class EmployeeRegistrationFormController implements Initializable {
     }
 
     public void backBtnOnAction(ActionEvent actionEvent) throws IOException {
-        URL resource = this.getClass().getResource("/view/dash_bord_form.fxml");
-
-        assert resource != null;
-
-        Parent load = (Parent) FXMLLoader.load(resource);
-        this.LodeFormContent.getChildren().clear();
-        this.LodeFormContent.getChildren().add(load);
+        AppNavigator.setContent(LodeFormContent, "/view/dash_bord_form.fxml");
     }
 
     public void btnSaveOnAction(ActionEvent actionEvent){

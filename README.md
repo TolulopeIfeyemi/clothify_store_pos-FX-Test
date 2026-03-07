@@ -5,36 +5,96 @@
 
 ## Overview
 
-Clothify Store is a Point of Sale (POS) system built using JavaFX. It provides a user-friendly interface for managing sales, inventory, and other store-related operations.
+Clothify Store is a JavaFX-based point of sale system for managing users, inventory, orders, suppliers, and reports.
 
-## Features
+## What was improved
 
-- **User Authentication:** Secure login system for authorized access.
-- **Product Management:** Add, edit, and delete products with ease.
-- **Sales Transactions:** Process sales and generate receipts.
-- **Inventory Management:** Track and manage your store inventory.
-- **Reporting:** Generate reports for sales, inventory, etc.
-- **User-Friendly Interface:** Intuitive design for a seamless user experience.
+- Safer app startup: the app now opens on the login screen instead of jumping straight to the dashboard.
+- Startup admin seeding: the app now creates the `user` table if needed and inserts one default admin account on application startup.
+- Reusable view navigation: repeated `FXMLLoader` scene-switching code was centralized into shared utilities.
+- Better authentication compatibility: login now supports both BCrypt-hashed passwords and older plain-text records during transition.
+- Configurable environment values: database, mail, and startup admin settings can now be overridden with system properties or environment variables.
+- Less destructive Hibernate default: schema mode now defaults to `update` instead of `create`.
+- Better Maven support: the project now has a JavaFX run configuration and a working JUnit 5 engine.
 
 ## Technologies Used
 
+- Java 11
 - JavaFX
-- Java
-- MySQL (or your preferred database)
 - Maven
+- MySQL
+- Hibernate
+- JasperReports
 
-## Getting Started
+## Requirements
 
-### Prerequisites
+- JDK 11+
+- Maven 3.8+
+- MySQL
 
-- Java Development Kit (JDK)
-- JavaFX SDK
-- MySQL Database
-- Maven
+## Configuration
 
-### Installation
+The app still has local-friendly defaults, but you can override them without editing source code.
 
-1. Clone the repository:
+### Supported system properties
 
-   ```bash
-   https://github.com/sharada-marasinha/clothify_store_pos-FX.git
+- `clothify.db.url`
+- `clothify.db.user`
+- `clothify.db.password`
+- `clothify.hibernate.hbm2ddl`
+- `clothify.mail.sender`
+- `clothify.mail.password`
+- `clothify.admin.username`
+- `clothify.admin.email`
+- `clothify.admin.password`
+
+### Supported environment variables
+
+- `CLOTHIFY_DB_URL`
+- `CLOTHIFY_DB_USER`
+- `CLOTHIFY_DB_PASSWORD`
+- `CLOTHIFY_HIBERNATE_HBM2DDL`
+- `CLOTHIFY_MAIL_SENDER`
+- `CLOTHIFY_MAIL_PASSWORD`
+- `CLOTHIFY_ADMIN_USERNAME`
+- `CLOTHIFY_ADMIN_EMAIL`
+- `CLOTHIFY_ADMIN_PASSWORD`
+
+## Default startup admin
+
+On startup, the app ensures one admin user exists. If no matching admin record is found by default username or email, it inserts:
+
+- Username: `admin`
+- Email: `admin@clothify.local`
+- Password: `admin123`
+- User type: `Admin`
+
+Override those defaults with the admin config keys above if you want different startup credentials.
+
+## Running locally
+
+Use Maven to start the JavaFX app:
+
+```powershell
+mvn javafx:run
+```
+
+If you want to override the database at startup:
+
+```powershell
+mvn javafx:run "-Dclothify.db.url=jdbc:mysql://localhost:3306/clothfystore?createDatabaseIfNotExist=true" "-Dclothify.db.user=root" "-Dclothify.db.password=1234"
+```
+
+## Tests
+
+Run the unit test suite with:
+
+```powershell
+mvn test
+```
+
+## Notes
+
+- OTP email features require `CLOTHIFY_MAIL_SENDER` and `CLOTHIFY_MAIL_PASSWORD` to be set.
+- The included disabled database integration test is intentionally excluded from the default unit-test flow.
+- Report templates are loaded from `src/main/resources/report` so they also work from packaged builds.

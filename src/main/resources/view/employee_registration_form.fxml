@@ -2,147 +2,117 @@
 
 <?import com.jfoenix.controls.JFXButton?>
 <?import com.jfoenix.controls.JFXTextField?>
-<?import javafx.scene.Cursor?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.shape.Rectangle?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane fx:id="LodeFormContent" prefHeight="668.0" prefWidth="1190.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.EmployeeRegistrationFormController">
-   <children>
-      <ImageView fitHeight="668.0" fitWidth="1190.0" pickOnBounds="true">
-         <image>
-            <Image url="@../img/img-min.jpg" />
-         </image>
-      </ImageView>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" height="668.0" opacity="0.49" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1190.0">
-         <cursor>
-            <Cursor fx:constant="DEFAULT" />
-         </cursor>
-      </Rectangle>
-      <Label layoutX="99.0" layoutY="35.0" text="Employee Register " textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="27.0" />
-         </font>
-      </Label>
-      <ImageView fitHeight="56.0" fitWidth="51.0" layoutX="38.0" layoutY="26.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../img/icons8-clothing-store-64.png" />
-         </image>
-      </ImageView>
-      <Rectangle arcHeight="50.0" arcWidth="50.0" height="532.0" layoutX="65.0" layoutY="104.0" opacity="0.49" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1065.0">
-         <cursor>
-            <Cursor fx:constant="DEFAULT" />
-         </cursor>
-      </Rectangle>
-      <Label layoutX="134.0" layoutY="133.0" text="Employer ID" textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="13.0" />
-         </font>
-      </Label>
-      <JFXTextField fx:id="txtEmpId" focusColor="WHITE" layoutX="263.0" layoutY="131.0" onAction="#txtIdSearchOnAction" prefHeight="25.0" prefWidth="93.0" promptText="id" style="-fx-background-color: white;" unFocusColor="#08007c" />
-      <Label layoutX="135.0" layoutY="179.0" text="Name" textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="13.0" />
-         </font>
-      </Label>
-      <JFXTextField fx:id="txtEmpName" focusColor="WHITE" layoutX="264.0" layoutY="173.0" prefHeight="30.0" prefWidth="250.0" promptText="name" style="-fx-background-color: white;" unFocusColor="#08007c" />
-      <Label layoutX="136.0" layoutY="275.0" text="NIC" textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="13.0" />
-         </font>
-      </Label>
-      <JFXTextField fx:id="txtEmpNic" focusColor="WHITE" layoutX="266.0" layoutY="269.0" prefHeight="30.0" prefWidth="250.0" promptText="nic" style="-fx-background-color: white;" unFocusColor="#08007c" />
-      <Label layoutX="135.0" layoutY="327.0" text="Address" textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="13.0" />
-         </font>
-      </Label>
-      <JFXTextField fx:id="txtEmpAddress" focusColor="WHITE" layoutX="266.0" layoutY="321.0" prefHeight="30.0" prefWidth="250.0" promptText="address" style="-fx-background-color: white;" unFocusColor="#08007c" />
-      <TableView fx:id="empTable" layoutX="108.0" layoutY="375.0" prefHeight="237.0" prefWidth="978.0" styleClass="dashboard-colour2" stylesheets="@../css/Table.css">
-        <columns>
-          <TableColumn fx:id="empColId" prefWidth="75.0" text="ID" />
-          <TableColumn fx:id="empColName" prefWidth="106.0" text="Name" />
-            <TableColumn fx:id="empColNic" prefWidth="99.0" text="NIC" />
-            <TableColumn fx:id="empColAddress" prefWidth="121.0" text="Address" />
-            <TableColumn fx:id="empColDob" prefWidth="131.0" text="Date of Birth" />
-            <TableColumn fx:id="empColContact" prefWidth="137.0" text="Contact" />
-            <TableColumn fx:id="empColBAccNo" minWidth="8.0" prefWidth="170.0" text="Bank Account No" />
-            <TableColumn fx:id="empColBankBranch" prefWidth="138.0" text="Bank Branch" />
-        </columns>
-      </TableView>
-      <Label layoutX="646.0" layoutY="137.0" text="Date of Birth" textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="13.0" />
-         </font>
-      </Label>
-      <Label layoutX="646.0" layoutY="183.0" text="Contact" textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="13.0" />
-         </font>
-      </Label>
-      <JFXTextField fx:id="txtEmpContact" focusColor="WHITE" layoutX="807.0" layoutY="178.0" prefHeight="30.0" prefWidth="250.0" promptText="contact" style="-fx-background-color: white;" unFocusColor="#040072" />
-      <Label layoutX="646.0" layoutY="230.0" text="Bank Account No" textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="13.0" />
-         </font>
-      </Label>
-      <JFXTextField fx:id="txtEmpBankAcc" focusColor="WHITE" layoutX="807.0" layoutY="224.0" prefHeight="30.0" prefWidth="250.0" promptText="Bank Acc" style="-fx-background-color: white;" unFocusColor="#08007c" />
-      <Label layoutX="647.0" layoutY="276.0" text="Bank Branch" textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="13.0" />
-         </font>
-      </Label>
-      <JFXTextField fx:id="txtEmpBankBranch" focusColor="WHITE" layoutX="807.0" layoutY="271.0" prefHeight="30.0" prefWidth="250.0" promptText="Bank Branch" style="-fx-background-color: white;" unFocusColor="#08007c" />
-      <DatePicker fx:id="dEmpDate" layoutX="807.0" layoutY="132.0" prefHeight="30.0" prefWidth="250.0" promptText="date" />
-      <JFXButton layoutX="987.0" layoutY="321.0" onAction="#btnSaveOnAction" prefHeight="35.0" prefWidth="72.0" style="-fx-background-color: green;" text="Save" textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="15.0" />
-         </font>
-      </JFXButton>
-      <JFXButton layoutX="903.0" layoutY="321.0" onAction="#btnUpdateOnAction" prefHeight="35.0" prefWidth="72.0" style="-fx-background-color: blue;" text="Update" textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="15.0" />
-         </font>
-      </JFXButton>
-      <JFXButton ellipsisString="" layoutX="1089.0" layoutY="28.0" onAction="#backBtnOnAction" prefHeight="59.0" prefWidth="65.0" textAlignment="CENTER" textFill="WHITE" textOverrun="WORD_ELLIPSIS">
-         <font>
-            <Font size="1.0" />
-         </font>
-         <cursor>
-            <Cursor fx:constant="HAND" />
-         </cursor>
-         <graphic>
-            <ImageView fitHeight="41.0" fitWidth="46.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../img/icons8-back-100.png" />
-               </image>
-            </ImageView>
-         </graphic>
-      </JFXButton>
-      <ComboBox fx:id="cmbTitle" layoutX="265.0" layoutY="221.0" prefHeight="30.0" prefWidth="250.0" promptText="Title" />
-      <Label layoutX="136.0" layoutY="226.0" text="Title" textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="13.0" />
-         </font>
-      </Label>
-      <JFXButton layoutX="818.0" layoutY="321.0" onAction="#btnDeleteOnAction" prefHeight="35.0" prefWidth="72.0" style="-fx-background-color: red;" text="Delete" textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="15.0" />
-         </font>
-      </JFXButton>
-      <JFXButton layoutX="732.0" layoutY="320.0" onAction="#btnClearOnAction" prefHeight="35.0" prefWidth="72.0" style="-fx-background-color: #f39c12;" text="Clear" textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="15.0" />
-         </font>
-      </JFXButton>
-      <Separator layoutX="581.0" layoutY="140.0" orientation="VERTICAL" prefHeight="200.0" />
-   </children>
+<AnchorPane fx:id="LodeFormContent" prefHeight="820.0" prefWidth="1240.0" styleClass="child-page-root" stylesheets="@../css/child_page.css,@../css/Table.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.EmployeeRegistrationFormController">
+    <children>
+        <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" styleClass="child-page-scroll" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <content>
+                <VBox styleClass="child-page-content">
+                    <children>
+                        <HBox styleClass="child-page-header">
+                            <children>
+                                <ImageView fitHeight="42.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../img/icons8-employee-50.png" />
+                                    </image>
+                                </ImageView>
+                                <VBox spacing="4.0">
+                                    <children>
+                                        <Label styleClass="child-page-title" text="Employee Registration" />
+                                        <Label styleClass="child-page-subtitle" text="Add, update, and review employee records in a layout that adapts to wider dashboard views." />
+                                    </children>
+                                </VBox>
+                                <Region HBox.hgrow="ALWAYS" />
+                                <JFXButton onAction="#backBtnOnAction" prefHeight="34.0" prefWidth="84.0" styleClass="neutral-button" text="Back" />
+                            </children>
+                        </HBox>
+
+                        <VBox styleClass="child-page-card">
+                            <children>
+                                <Label styleClass="section-title" text="Employee details" />
+                                <Label styleClass="section-subtitle" text="Search by employee ID, then maintain personal and banking information." />
+                                <GridPane hgap="16.0" vgap="14.0">
+                                    <columnConstraints>
+                                        <javafx.scene.layout.ColumnConstraints minWidth="120.0" prefWidth="120.0" />
+                                        <javafx.scene.layout.ColumnConstraints hgrow="ALWAYS" minWidth="220.0" prefWidth="280.0" />
+                                        <javafx.scene.layout.ColumnConstraints minWidth="120.0" prefWidth="120.0" />
+                                        <javafx.scene.layout.ColumnConstraints hgrow="ALWAYS" minWidth="220.0" prefWidth="280.0" />
+                                    </columnConstraints>
+                                    <children>
+                                        <Label styleClass="field-label" text="Employee ID" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                        <JFXTextField fx:id="txtEmpId" onAction="#txtIdSearchOnAction" prefHeight="36.0" promptText="Search by ID" styleClass="field-input" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                        <Label styleClass="field-label" text="Title" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                        <ComboBox fx:id="cmbTitle" prefHeight="36.0" promptText="Select title" styleClass="field-input" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                                        <Label styleClass="field-label" text="Name" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                        <JFXTextField fx:id="txtEmpName" prefHeight="36.0" promptText="Enter full name" styleClass="field-input" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                        <Label styleClass="field-label" text="Date of birth" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                                        <DatePicker fx:id="dEmpDate" prefHeight="36.0" promptText="Select date" styleClass="field-input" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                                        <Label styleClass="field-label" text="NIC" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                        <JFXTextField fx:id="txtEmpNic" prefHeight="36.0" promptText="Enter NIC" styleClass="field-input" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                        <Label styleClass="field-label" text="Contact" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                                        <JFXTextField fx:id="txtEmpContact" prefHeight="36.0" promptText="Enter contact number" styleClass="field-input" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+
+                                        <Label styleClass="field-label" text="Address" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                        <JFXTextField fx:id="txtEmpAddress" prefHeight="36.0" promptText="Enter address" styleClass="field-input" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                        <Label styleClass="field-label" text="Bank account" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                                        <JFXTextField fx:id="txtEmpBankAcc" prefHeight="36.0" promptText="Enter bank account" styleClass="field-input" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+
+                                        <Label styleClass="field-label" text="Bank branch" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+                                        <JFXTextField fx:id="txtEmpBankBranch" prefHeight="36.0" promptText="Enter bank branch" styleClass="field-input" GridPane.columnIndex="3" GridPane.rowIndex="4" />
+                                    </children>
+                                </GridPane>
+                                <HBox styleClass="action-row">
+                                    <children>
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <JFXButton onAction="#btnClearOnAction" prefHeight="36.0" prefWidth="92.0" styleClass="neutral-button" text="Clear" />
+                                        <JFXButton onAction="#btnDeleteOnAction" prefHeight="36.0" prefWidth="92.0" styleClass="danger-button" text="Delete" />
+                                        <JFXButton onAction="#btnUpdateOnAction" prefHeight="36.0" prefWidth="92.0" styleClass="warning-button" text="Update" />
+                                        <JFXButton onAction="#btnSaveOnAction" prefHeight="36.0" prefWidth="92.0" styleClass="success-button" text="Save" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+
+                        <VBox styleClass="child-page-card" VBox.vgrow="ALWAYS">
+                            <children>
+                                <Label styleClass="section-title" text="Registered employees" />
+                                <Label styleClass="section-subtitle" text="Select a row to populate the form above." />
+                                <TableView fx:id="empTable" prefHeight="320.0" prefWidth="1120.0" styleClass="responsive-table" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="empColId" prefWidth="80.0" text="ID" />
+                                        <TableColumn fx:id="empColName" prefWidth="150.0" text="Name" />
+                                        <TableColumn fx:id="empColNic" prefWidth="120.0" text="NIC" />
+                                        <TableColumn fx:id="empColAddress" prefWidth="170.0" text="Address" />
+                                        <TableColumn fx:id="empColDob" prefWidth="130.0" text="Date of Birth" />
+                                        <TableColumn fx:id="empColContact" prefWidth="130.0" text="Contact" />
+                                        <TableColumn fx:id="empColBAccNo" prefWidth="180.0" text="Bank Account No" />
+                                        <TableColumn fx:id="empColBankBranch" prefWidth="150.0" text="Bank Branch" />
+                                    </columns>
+                                </TableView>
+                            </children>
+                        </VBox>
+                    </children>
+                    <padding>
+                        <Insets bottom="24.0" />
+                    </padding>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </children>
 </AnchorPane>

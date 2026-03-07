@@ -1,0 +1,118 @@
+.child-page-root {
+    -fx-background-color: transparent;
+}
+
+.child-page-scroll {
+    -fx-background-color: transparent;
+    -fx-fit-to-width: true;
+}
+
+.child-page-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.child-page-content {
+    -fx-padding: 20;
+    -fx-spacing: 18;
+}
+
+.child-page-header {
+    -fx-background-color: rgba(255, 255, 255, 0.94);
+    -fx-background-radius: 20;
+    -fx-padding: 18 20 18 20;
+    -fx-spacing: 12;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.child-page-title {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.child-page-subtitle {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 13px;
+}
+
+.child-page-card {
+    -fx-background-color: rgba(255, 255, 255, 0.94);
+    -fx-background-radius: 20;
+    -fx-padding: 20;
+    -fx-spacing: 16;
+}
+
+.section-title {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.section-subtitle {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 12px;
+}
+
+.field-label {
+    -fx-text-fill: #334155;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.field-input {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 10;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 10;
+    -fx-padding: 0 12 0 12;
+}
+
+.action-row {
+    -fx-spacing: 10;
+    -fx-alignment: CENTER_RIGHT;
+}
+
+.primary-button {
+    -fx-background-color: #2563eb;
+    -fx-background-radius: 12;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.success-button {
+    -fx-background-color: #16a34a;
+    -fx-background-radius: 12;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.warning-button {
+    -fx-background-color: #f59e0b;
+    -fx-background-radius: 12;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.danger-button {
+    -fx-background-color: #ef4444;
+    -fx-background-radius: 12;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.neutral-button {
+    -fx-background-color: #e2e8f0;
+    -fx-background-radius: 12;
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.responsive-table {
+    -fx-background-radius: 16;
+}
+

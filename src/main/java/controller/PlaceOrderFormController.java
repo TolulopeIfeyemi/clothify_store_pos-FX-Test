@@ -1,24 +1,17 @@
 package controller;
 
-import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
+import javafx.fxml.FXML;
 import javafx.scene.layout.AnchorPane;
+import utill.AppNavigator;
 
 import java.io.IOException;
-import java.net.URL;
 
 public class PlaceOrderFormController {
-    public AnchorPane LodeFormContent;
+    @FXML
+    private AnchorPane lodeFormContent;
 
-    public void backBtnOnAction(ActionEvent actionEvent) throws IOException {
-        URL resource = this.getClass().getResource("view/dash_bord_form.fxml");
-
-        assert resource != null;
-
-        Parent load = (Parent) FXMLLoader.load(resource);
-        this.LodeFormContent.getChildren().clear();
-        this.LodeFormContent.getChildren().add(load);
-
+    @FXML
+    public void backBtnOnAction() throws IOException {
+        AppNavigator.setContent(lodeFormContent, "/view/dash_bord_form.fxml");
     }
 }

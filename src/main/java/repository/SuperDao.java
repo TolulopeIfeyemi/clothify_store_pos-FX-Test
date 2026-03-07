@@ -1,4 +1,4 @@
-package remository;
+package repository;
 
 public interface SuperDao {
 }

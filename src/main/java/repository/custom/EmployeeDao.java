@@ -1,6 +1,6 @@
-package remository.custom;
+package repository.custom;
 
-import remository.CrudDao;
+import repository.CrudDao;
 import dto.EmployeeDto;
 import dto.tm.EmployeeTM;
 import javafx.collections.ObservableList;

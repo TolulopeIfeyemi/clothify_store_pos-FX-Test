@@ -7,14 +7,13 @@ import utill.CrudUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
+import utill.AppNavigator;
 
 import java.io.IOException;
 import java.net.URL;
@@ -54,18 +53,12 @@ public class SuppliersFormController implements Initializable {
         colDesc.setCellValueFactory(new PropertyValueFactory<>("desc"));
         colQty.setCellValueFactory(new PropertyValueFactory<>("qty"));
         loadTable();
-        cmbSubTitle.getItems().addAll("Mr","Ms","Mrs");
+        cmbSubTitle.getItems().addAll("Mr", "Ms", "Mrs");
         loadTable();
     }
 
     public void backBtnOnAction(ActionEvent actionEvent) throws IOException {
-        URL resource = this.getClass().getResource("/view/dash_bord_form.fxml");
-
-        assert resource != null;
-
-        Parent load = (Parent) FXMLLoader.load(resource);
-        this.LodeFormContent.getChildren().clear();
-        this.LodeFormContent.getChildren().add(load);
+        AppNavigator.setContent(LodeFormContent, "/view/dash_bord_form.fxml");
     }
 
     public void btnSaveOnAction(ActionEvent actionEvent) {
@@ -78,11 +71,11 @@ public class SuppliersFormController implements Initializable {
                     txtSupCompany.getText(),
                     txtSupMail.getText()
             );
-            if (isAdd){
-                new Alert(Alert.AlertType.INFORMATION,"Supplier Registration Successfully !").show();
+            if (isAdd) {
+                new Alert(Alert.AlertType.INFORMATION, "Supplier Registration Successfully !").show();
                 loadTable();
-            }else{
-                new Alert(Alert.AlertType.ERROR,"Something went wrong !").show();
+            } else {
+                new Alert(Alert.AlertType.ERROR, "Something went wrong !").show();
 
             }
         } catch (SQLException | ClassNotFoundException e) {
@@ -91,7 +84,7 @@ public class SuppliersFormController implements Initializable {
 
     }
 
-    public void loadTable(){
+    public void loadTable() {
         ObservableList<Supplier> list = FXCollections.observableArrayList();
         try {
             ResultSet rst = CrudUtil.execute("SELECT * FROM supplier");
