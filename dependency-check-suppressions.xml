@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    OWASP Dependency Check suppressions for clothify_store POS
+    Used by the dependency-check-maven plugin (Test #8).
+
+    How to use:
+      When a CVE is a confirmed false-positive or has been assessed and
+      accepted as a known risk, add a <suppress> entry here with a
+      justification comment and an expiry date so it is reviewed periodically.
+
+    Format reference:
+      https://jeremylong.github.io/DependencyCheck/general/suppression.html
+
+    Current suppressions: none yet — file is a placeholder.
+    Run 'mvn dependency-check:check' to populate the initial findings.
+-->
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
+
+    <!--
+    Example entry (uncomment and edit once real findings are reviewed):
+
+    <suppress until="2026-10-01Z">
+        <notes>CVE-XXXX-YYYY: affects feature X which is not used in this project.
+               Reviewed 2026-04-12. Re-assess before expiry.</notes>
+        <gav regex="true">^groupId:artifactId:.*$</gav>
+        <cve>CVE-XXXX-YYYY</cve>
+    </suppress>
+    -->
+
+</suppressions>

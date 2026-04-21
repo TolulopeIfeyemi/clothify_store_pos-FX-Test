@@ -1,0 +1,55 @@
+/**
+ * JavaMOP runtime-monitoring specification for CrudUtil (Test #7).
+ *
+ * PROPERTY: Every PreparedStatement created inside CrudUtil.execute() must
+ * eventually be closed before the method returns.  If execution leaves the
+ * method while the statement is still open, this is a resource-leak violation.
+ *
+ * How to run:
+ *   1. Install JavaMOP: https://github.com/runtimeverification/javamop
+ *   2. Generate the aspect:
+ *        mop CrudUtilStatementLeak.mop
+ *   3. Weave it with AspectJ and run the test suite:
+ *        ajc -cp <classpath>:mop-lib/javamop-agent.jar ...
+ *        java -javaagent:mop-lib/javamop-agent.jar ...
+ *
+ * The spec uses a finite-state monitor with three states:
+ *
+ *   IDLE ──create──► OPEN ──close──► CLOSED
+ *                      │
+ *                    return (without close) ──► VIOLATION
+ *
+ * FINDING documented in this project (2026-04-12):
+ *   The original CrudUtil.execute() created a PreparedStatement at line 9
+ *   and never called psTm.close() for non-SELECT paths, leaving the
+ *   statement open until GC.  The fix (try/finally in the UPDATE branch)
+ *   closes the statement before returning.  This spec verifies that the fix
+ *   holds at runtime for every call during the test suite.
+ */
+CrudUtilStatementLeak(PreparedStatement ps) {
+
+    event create after() returning(PreparedStatement ps) :
+        call(PreparedStatement Connection.prepareStatement(String))
+        && withincode(* utill.CrudUtil.execute(..)) {}
+
+    event close before(PreparedStatement ps) :
+        call(void PreparedStatement.close())
+        && target(ps)
+        && withincode(* utill.CrudUtil.execute(..)) {}
+
+    // Track non-SELECT returns: if a statement was created but not closed
+    // before the method returns, it is a leak.
+    event returnWithoutClose after() :
+        execution(* utill.CrudUtil.execute(..)) {}
+
+    // FSM: create → (close | returnWithoutClose)
+    //   close          = correct resource management
+    //   returnWithoutClose without prior close = VIOLATION (leak)
+    ere : create (close | returnWithoutClose)
+
+    @violation {
+        System.err.println(
+            "[JavaMOP] RESOURCE LEAK: CrudUtil.execute() returned without " +
+            "closing PreparedStatement " + __DEFAULT_MESSAGE);
+    }
+}

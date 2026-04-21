@@ -5,6 +5,7 @@ import repository.custom.impl.ItemDaoImpl;
 import repository.custom.impl.OrderDaoImpl;
 import repository.custom.impl.OrderDetailDaoImpl;
 import repository.custom.impl.SupplierDaoImpl;
+import repository.custom.impl.UserDaoImpl;
 
 public class DaoFactory {
     private static DaoFactory daoFactory;
@@ -20,7 +21,7 @@ public class DaoFactory {
     }
 
     public enum DaoType {
-        ITEM, EMPLOYEE, ORDER, ORDER_DETAIL, SUPPLIER
+        ITEM, EMPLOYEE, ORDER, ORDER_DETAIL, SUPPLIER, USER
     }
 
     @SuppressWarnings("unchecked")
@@ -36,6 +37,8 @@ public class DaoFactory {
                 return (T) new OrderDetailDaoImpl();
             case SUPPLIER:
                 return (T) new SupplierDaoImpl();
+            case USER:
+                return (T) new UserDaoImpl();
             default:
                 return null;
         }

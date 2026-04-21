@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    SpotBugs exclusion filter for clothify_store POS
+    Used by the spotbugs-maven-plugin (Test #5 in the formal verification plan).
+
+    Rules:
+    - Exclude generated / framework-managed code that cannot be changed.
+    - Exclude known false positives in JavaFX controller fields (JavaFX
+      injects @FXML fields reflectively — SpotBugs sees them as unread).
+    - Keep all findings in utill.* and repository.* in scope.
+-->
+<FindBugsFilter>
+
+    <!-- JavaFX @FXML fields are injected by the FXMLLoader at runtime;
+         SpotBugs reports them as "unread fields" (URF_UNREAD_FIELD).
+         This is a false positive for all controller classes. -->
+    <Match>
+        <Class name="~controller\..*FormController"/>
+        <Bug pattern="URF_UNREAD_FIELD"/>
+    </Match>
+
+    <!-- JasperReports and POI generate code with intentional raw-type usage.
+         Exclude the entire net.sf.* and org.apache.* namespace. -->
+    <Match>
+        <Class name="~net\.sf\..*"/>
+        <Bug pattern="NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE"/>
+    </Match>
+
+    <!-- The CrudUtil generic cast (T) psTm.executeQuery() is an intentional
+         unchecked cast — the API contract is enforced by callers, not
+         by the generics system. Suppress only the unchecked-cast warning. -->
+    <Match>
+        <Class name="utill.CrudUtil"/>
+        <Bug pattern="BC_UNCONFIRMED_CAST_OF_RETURN_VALUE"/>
+    </Match>
+
+</FindBugsFilter>

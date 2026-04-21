@@ -14,6 +14,10 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.jupiter.version>5.10.5</junit.jupiter.version>
         <javafx.version>18.0.2</javafx.version>
+        <pitest.version>1.15.3</pitest.version>
+        <pitest.junit5.version>1.2.1</pitest.junit5.version>
+        <spotbugs.version>4.8.3.1</spotbugs.version>
+        <owasp.dc.version>10.0.4</owasp.dc.version>
     </properties>
 
     <dependencies>
@@ -139,6 +143,125 @@
                 <configuration>
                     <mainClass>Main</mainClass>
                 </configuration>
+            </plugin>
+
+            <!-- ── Test #2: PITest — Mutation Testing ──────────────────────
+                 Run:  mvn test-compile pitest:mutationCoverage
+                 Report: target/pit-reports/index.html
+                 Purpose: identify weak assertions in PasswordUtilTest.
+                 Key finding: TC-PW-07 documents a known behaviour rather than
+                 asserting the correct one — PITest will mark its mutation
+                 as surviving (not killed) unless the assertion is tightened.
+            ─────────────────────────────────────────────────────────────── -->
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <version>${pitest.version}</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.pitest</groupId>
+                        <artifactId>pitest-junit5-plugin</artifactId>
+                        <version>${pitest.junit5.version}</version>
+                    </dependency>
+                </dependencies>
+                <configuration>
+                    <!-- Only mutate production utility classes, not controllers/DAOs
+                         that require a live DB or JavaFX runtime. -->
+                    <!-- Classes to mutate — pure Java logic, no DB or JavaFX -->
+                    <targetClasses>
+                        <param>utill.PasswordUtil</param>
+                        <param>utill.CrudUtil</param>
+                    </targetClasses>
+                    <!-- Only use tests that are always green without a DB or runtime -->
+                    <targetTests>
+                        <param>utill.PasswordUtilTest</param>
+                        <param>utill.PasswordFuzzTest</param>
+                        <param>utill.CrudUtilBranchTest</param>
+                    </targetTests>
+                    <!-- Exclude everything else so PITest baseline stays green.
+                         SecurityComplianceTest / NistPasswordPolicyTest intentionally
+                         fail — they are security findings, not test bugs.
+                         EmailValidatorFuzzTest targets a test-support class only. -->
+                    <excludedTestClasses>
+                        <param>utill.SecurityComplianceTest</param>
+                        <param>utill.NistPasswordPolicyTest</param>
+                        <param>utill.HibernateConfigAuditTest</param>
+                        <param>utill.EmailValidatorFuzzTest</param>
+                        <param>repository.*</param>
+                        <param>controller.*</param>
+                    </excludedTestClasses>
+                    <mutators>
+                        <mutator>DEFAULTS</mutator>
+                        <mutator>NULL_RETURNS</mutator>
+                        <mutator>TRUE_RETURNS</mutator>
+                        <mutator>FALSE_RETURNS</mutator>
+                    </mutators>
+                    <outputFormats>
+                        <outputFormat>HTML</outputFormat>
+                        <outputFormat>XML</outputFormat>
+                    </outputFormats>
+                    <timestampedReports>false</timestampedReports>
+                </configuration>
+            </plugin>
+
+            <!-- ── Test #5: SpotBugs — Static Analysis ─────────────────────
+                 Run:  mvn spotbugs:check        (fails build on bugs)
+                       mvn spotbugs:spotbugs      (generate report only)
+                       mvn spotbugs:gui           (open interactive viewer)
+                 Report: target/spotbugsXml.xml
+                 Purpose: detect null-dereference / unchecked-cast issues in
+                 AddItemsFormController and the generic CrudUtil.<T> return.
+            ─────────────────────────────────────────────────────────────── -->
+            <plugin>
+                <groupId>com.github.spotbugs</groupId>
+                <artifactId>spotbugs-maven-plugin</artifactId>
+                <version>${spotbugs.version}</version>
+                <configuration>
+                    <effort>Max</effort>
+                    <threshold>Medium</threshold>
+                    <xmlOutput>true</xmlOutput>
+                    <!-- Exclude test sources and generated code from analysis -->
+                    <excludeFilterFile>spotbugs-exclude.xml</excludeFilterFile>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>spotbugs-check</id>
+                        <!-- Runs during verify phase; use 'mvn verify' to include it -->
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- ── Test #8: OWASP Dependency Check — CVE Scanning ──────────
+                 Run:  mvn dependency-check:check
+                 Report: target/dependency-check-report.html
+                 Purpose: scan all dependencies (BCrypt, JavaMail, Hibernate,
+                 mysql-connector, JasperReports, POI) for known CVEs.
+                 First run downloads the NVD database (~200 MB) and may be slow.
+                 Subsequent runs use the cached DB.
+            ─────────────────────────────────────────────────────────────── -->
+            <plugin>
+                <groupId>org.owasp</groupId>
+                <artifactId>dependency-check-maven</artifactId>
+                <version>${owasp.dc.version}</version>
+                <configuration>
+                    <format>ALL</format>
+                    <!-- Fail the build if any dependency has a CVSS score >= 7 (High) -->
+                    <failBuildOnCVSS>7</failBuildOnCVSS>
+                    <suppressionFile>dependency-check-suppressions.xml</suppressionFile>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>owasp-check</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
